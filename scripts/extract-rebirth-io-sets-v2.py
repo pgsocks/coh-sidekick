@@ -2022,6 +2022,35 @@ def _tspy_build_only_set(set_id: str, record, power_index, prior: dict) -> dict:
     }
 
 
+def _apply_piece_scales(entry, record, powers):
+    """Keep any boost strength that the rarity and aspect-count ladder can't express."""
+    rarity = 1.25 if entry['rarity'] in SUPERIOR_RARITIES else 1.0
+    for piece in entry['pieces']:
+        members = record.boostlists[piece['num'] - 1].boosts
+        power = next((powers[n.casefold()] for n in members if n.casefold() in powers), None)
+        if power is None:
+            continue
+        by_scale = {}
+        for group in power.effects:
+            for t in group.templates:
+                if t.aspect == 'Strength' and t.scale > 0 and t.table.endswith(('_20', '_33', '_40', '_60')):
+                    by_scale.setdefault(round(t.scale, 4), []).extend(t.attribs)
+        aspects = set(piece['aspects'])
+        count = piece.get('totalAspects', len(aspects) + piece['proc'] - ({'Heal', 'Absorb'} <= aspects))
+        if count <= 0:
+            continue
+        default = _MULTI_ASPECT_MODIFIER[min(count, 4)] * rarity
+        overrides = {}
+        for scale, attrs in by_scale.items():
+            # The exports round the authored scales to four decimal places.
+            if abs(scale - default) > 0.000051:
+                for aspect in _collapse_aspects(attrs, entry['type'])[0]:
+                    if aspect in aspects:
+                        overrides[aspect] = scale
+        if overrides:
+            piece['aspectScales'] = overrides
+
+
 def _apply_thunderspy_overrides(out_sets: dict[str, dict], hc_sets: dict[str, dict], ctx: dict | None = None) -> dict:
     """Thunderspy post-build passes. Mirrors Rebirth's shared-set reuse (HC's
     piece aspect lists win for any set that also exists on HC; bonus tiers stay
@@ -2091,6 +2120,11 @@ def _apply_thunderspy_overrides(out_sets: dict[str, dict], hc_sets: dict[str, di
         for piece in out_sets[set_id]['pieces']:
             if piece['num'] in flags:
                 piece['unique'] = flags[piece['num']]
+
+    if ctx:
+        powers = {name.casefold(): power for name, power in ctx['power_index'].items()}
+        for set_id, entry in out_sets.items():
+            _apply_piece_scales(entry, by_id[set_id], powers)
 
     return {'shared_overridden': shared_overridden, 'wholeset': wholeset,
             'rebuilt_tspy_only': rebuilt}
