@@ -3744,7 +3744,11 @@ def _parse_effects_parse6(r: BinReader, *, thunderspy: bool = False,
                                     delay=elem_reader.read_f4(), radius_inner=elem_reader.read_f4(),
                                     radius_outer=elem_reader.read_f4(),
                                     requires_expression=elem_reader.read_string_array(), tags=tags)
-                elem_reader.skip(8)  # Flags, EvalFlags
+                flag_bits = elem_reader.read_u4()
+                group_extras['flags'] = [name for bit, name in
+                                         ((1, "PVEOnly"), (2, "PVPOnly"), (4, "Fallback"))
+                                         if flag_bits & bit]
+                group_extras['eval_flags'] = elem_reader.read_u4()
                 templates = []
                 for _ in range(elem_reader.read_u4()):
                     size = elem_reader.read_u4()
@@ -3808,7 +3812,12 @@ def _parse_effects_parse6(r: BinReader, *, thunderspy: bool = False,
             # what COND-8 was about; a substring probe is safe, because a token
             # boundary can neither create nor destroy this clause.
             self_exclusion = 'entref target> entref source> eq !' in ' '.join(req).lower()
-            if templates and templates[0].target == 'Self' and self_exclusion:
+            declared_flags = group_extras.get('flags', ())
+            if "PVEOnly" in declared_flags:
+                is_pvp = "PVE_ONLY"
+            elif "PVPOnly" in declared_flags:
+                is_pvp = "PVP_ONLY"
+            elif templates and templates[0].target == 'Self' and self_exclusion:
                 is_pvp = 'EITHER'
             elif requires_pv in ('PVE_ONLY', 'PVP_ONLY'):
                 is_pvp = requires_pv
