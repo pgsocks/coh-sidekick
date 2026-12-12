@@ -2385,7 +2385,12 @@ fn route(
         EffectType::Mez => {
             let Some(sub) = a.sub_type else { return };
             if let Some(key) = mez_key(sub) {
-                if dataset == DatasetId::Thunderspy && scale < 0.0 && !table.contains("res_boolean")
+                if dataset == DatasetId::Thunderspy
+                    && scale < 0.0
+                    && !table.contains("res_boolean")
+                    && !(is_self
+                        && asp == Some(Aspect::Cur)
+                        && a.attrib_type == Some(AttribType::Magnitude))
                 {
                     return;
                 }
