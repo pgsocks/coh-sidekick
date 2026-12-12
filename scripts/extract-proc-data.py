@@ -1089,6 +1089,9 @@ def thunderspy_proc_overrides():
             'boostsAllowed': powers[power_name.casefold()].boosts_allowed,
             'mechanics': description,
         }
+    # Thunderspy removed the Overwhelming Force slot restrictions.
+    knockdown = 'Overwhelming Force: Damage/Chance for Knockdown/Knockback to Knockdown'
+    overrides[knockdown]['unique'] = ''
     sandman = powers['boosts.crafted_call_of_the_sandman_f.crafted_call_of_the_sandman_f']
     heal, = resolve_proc_payload(sandman, {})
     overrides['Chance for Heal Self'] = {
