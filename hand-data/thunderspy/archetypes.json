@@ -24,7 +24,7 @@
       "description": "Versatile soldier with branching power choices. Can specialize as a Crab Spider (pets/support) or Bane Spider (stealth/melee).",
       "inherent": {
         "name": "Conditioning",
-        "description": "Increased maximum HP and inherent resistance to status effects."
+        "description": "Conditioning increases accuracy, regeneration, and endurance recovery. It also grants resistance to to-hit debuffs."
       },
       "stats": {
         "baseEndurance": 100,
@@ -62,7 +62,7 @@
       "description": "Versatile operative with branching power choices. Can specialize as a Fortunata (psychic powers) or Night Widow (melee assassin).",
       "inherent": {
         "name": "Conditioning",
-        "description": "Increased maximum HP and inherent resistance to status effects."
+        "description": "Conditioning increases accuracy, regeneration, and endurance recovery. It also grants resistance to to-hit debuffs."
       },
       "stats": {
         "baseEndurance": 100,
