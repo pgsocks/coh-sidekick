@@ -1921,10 +1921,6 @@ _TSPY_BONUS_STEMS: dict[str, list[tuple[str, float]]] = {
     'Increased_Health':                [('maximum_hitpoints', 10.0)],
     'Increased_Energy_Neg_Ranged_Def': [('defense_(energy)', 100.0), ('defense_(ranged)', 50.0)],
     'Improved_Recharge_Time':          [('recharge', 100.0)],
-    # Only the alpha-first of a paired resist (lethal↔smashing) — the planner's
-    # set-bonus math auto-adds the paired member, so emitting both double-counts.
-    'Lethal_Smash_Mez_Res':            [('damage_resistance_(lethal)', 100.0),
-                                        ('mez_resistance_(all)', 100.0)],
     'Endurance_Drain_Resistance':      [('endurance_drain_resistance', 100.0)],
     'Improved_Knockback':              [('knockback_strength', 100.0)],
     # 'KB_Combo' — Slammed combo counter, no stat effect (intentionally absent).
@@ -1936,9 +1932,6 @@ _TSPY_STAT_DESC = {
     'defense_(energy)': 'Energy and Negative Energy',
     'defense_(ranged)': 'Ranged Defense',
     'recharge': 'Recharge Time',
-    'damage_resistance_(lethal)': 'Smashing and Lethal Resistance',
-    'damage_resistance_(smashing)': 'Smashing Resistance',
-    'mez_resistance_(all)': 'Mez Resistance',
     'endurance_drain_resistance': 'Endurance Drain Resistance',
     'knockback_strength': 'Knockback',
 }
@@ -1967,6 +1960,9 @@ def _tspy_bonus_effects(bonus_full_name: str, power_index) -> list[dict]:
     if not p:
         return []
     stem = re.sub(r'_\d+$', '', bonus_full_name.split('.')[-1])
+    if stem == 'Lethal_Smash_Mez_Res':
+        # The damage and mez resistance are separate templates with different scales.
+        return _resolve_bonus_effects(p)
     mapping = _TSPY_BONUS_STEMS.get(stem)
     if not mapping:
         return []
@@ -1985,13 +1981,6 @@ def _tspy_bonus_effects(bonus_full_name: str, power_index) -> list[dict]:
         value = round(scale * mult, 4)
         label = _TSPY_STAT_DESC.get(stat, stat.replace('_', ' ').title())
         effect = {'stat': stat, 'value': value, 'desc': f'+{value}% {label}'}
-        # The stat came from the name stem, but the types it stands for still come
-        # from the power's own attribs — same warrant as the main collapse (all six
-        # present), so there is one rule for what `(all)` means, not two.
-        if stat == 'mez_resistance_(all)':
-            types = _mez_types_of(p)
-            if types:
-                effect['mez_types'] = types
         effects.append(effect)
     return effects
 
