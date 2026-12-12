@@ -579,9 +579,15 @@ function emitDataset(dataset) {
   };
   sections['leveling-schedule'] = levelingSchedule;
 
-  // shared (identical across datasets today; per-dataset in the contract so a future
-  // per-server divergence needs no schema change)
   sections['proc-data'] = PROC_DATABASE;
+  if (dataset === 'thunderspy') {
+    const procs = { ...PROC_DATABASE };
+    const own = datasetJson(dataset, 'proc-overrides').PROC_OVERRIDES;
+    for (const [key, fields] of Object.entries(own)) {
+      procs[key] = { ...procs[key], ...fields };
+    }
+    sections['proc-data'] = procs;
+  }
   // Special-enhancement registries (SOURCE-1 item 9): per-dataset generated
   // from the boost-piece templates — the same bytes the TS engine consumes.
   const specials = datasetJson(dataset, 'special-enhancements').SPECIAL_ENHANCEMENTS;

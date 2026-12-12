@@ -1036,6 +1036,40 @@ def _emit_effects_json(path: Path, const_name: str, generated: dict[str, list[di
     _emit_json(path, const_name, ordered)
 
 
+def thunderspy_proc_overrides():
+    """Read Thunderspy's rates where one piece in a set supplies its PPM."""
+    base = EXPORT_ROOT / 'thunderspy'
+    sets = load_boostsets(base)
+    powers = {p.full_name.casefold(): p for p in load_boost_powers(base)}
+    rates = {}
+    for record in sets:
+        piece_rates = []
+        for member in record.boostlists:
+            variants = [powers[n.casefold()] for n in member.boosts]
+            variant_rates = {
+                max((group.ppm for group in piece.effects), default=0)
+                for piece in variants
+            }
+            if len(variant_rates) != 1:
+                break
+            rate = variant_rates.pop()
+            if rate:
+                piece_rates.append(rate)
+        else:
+            if len(piece_rates) == 1:
+                rates[sid(record.name)] = piece_rates[0]
+
+    eligible = [e for e in hand_entries() if e['type'] == 'Proc']
+    proc_counts = Counter(sid(e['setName']) for e in eligible)
+    overrides = {}
+    for entry in eligible:
+        set_id = sid(entry['setName'])
+        rate = rates.get(set_id)
+        if proc_counts[set_id] == 1 and rate and entry['ppm'] is not None:
+            overrides[entry['key']] = {'ppm': rate}
+    return overrides
+
+
 def main() -> int:
     emit = '--check' not in sys.argv[1:]
     check_hand_shape()
@@ -1285,6 +1319,8 @@ def main() -> int:
         # Per-proc PPM off the piece's own proc group, which overlays the authored value. The
         # authored numbers had drift, most of it Superior ATOs carrying the base PPM.
         _emit_json(OUT_PPM, 'PROC_PPM', ppm_gen)
+        _emit_json(PROJECT_ROOT / 'pipeline' / 'thunderspy' / 'proc-overrides.json',
+                   'PROC_OVERRIDES', thunderspy_proc_overrides())
         # The PIECE's own fActivatePeriod, read off the boost power that carries the templates
         # — never the host toggle's. `CalculateModChance` multiplies PPM by this term, and
         # `power_IncrementBoostTimers` re-arms on this interval, so it sets both the per-check
