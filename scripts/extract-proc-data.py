@@ -1076,10 +1076,10 @@ def thunderspy_proc_overrides():
          'Boosts.Attuned_Overwhelming_Force_F.Attuned_Overwhelming_Force_F',
          'Knock down eligible enemy critters. Converts knockback to knockdown.'),
         ('Chance to Recharge Build Up', 'Set_Bonus.Set_Bonus.Assassins_Mark',
-         'Recharge Build Up with most damaging attacks outside PvP maps.'),
+         'Most damaging attacks can recharge Build Up, Focus Chi or Concentration outside PvP maps.'),
         ("Superior Assassin's Mark: Recharge/Chance for Recharge Power",
          'Set_Bonus.Set_Bonus.Superior_Assassins_Mark',
-         'Recharge Build Up with most damaging attacks outside PvP maps.'),
+         'Most damaging attacks can recharge Build Up, Focus Chi or Concentration outside PvP maps.'),
     )
     for key, power_name, description in fixed_procs:
         group, = (g for g in powers[power_name.casefold()].effects if 0 < g.chance < 1)
