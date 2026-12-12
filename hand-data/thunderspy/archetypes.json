@@ -105,7 +105,7 @@
       "description": "Ranged damage specialist with high offensive power but low defenses",
       "inherent": {
         "name": "Defiance",
-        "description": "Attacking grants stacking damage bonus. First two Primary and first Secondary power usable while mezzed."
+        "description": "Attacking grants a stacking damage bonus. Early attacks remain usable while mezzed. Ranged primary attacks slow foes for 3 seconds and briefly immobilize eligible non-player enemies."
       },
       "stats": {
         "baseEndurance": 100,
