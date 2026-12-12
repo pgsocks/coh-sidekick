@@ -1104,6 +1104,28 @@ def thunderspy_proc_overrides():
         'mechanics': f"Stuns eligible enemy critters at magnitude {stun['value']:g} "
                      f"for {stun['duration']:g} seconds.",
     }
+    # Both versions apply one resistance modifier to recharge and four
+    # movement attributes. Their shared records describe direct slows.
+    for key, boost in (
+        ("Winter's Bite: Chance for Recharge Slow", 'attuned_winters_bite_f'),
+        ("Superior Winter's Bite: Recharge/Chance for -Recharge,Slow", 'superior_attuned_winters_bite_f'),
+    ):
+        piece = powers[f'boosts.{boost}.{boost}']
+        modifier, = (t for g in piece.effects for t in g.templates
+                     if t.aspect == 'Resistance' and 'RechargeTime' in t.attribs)
+        value = round(modifier.scale * 100, 4)
+        effects = []
+        for name, attrib in (('Recharge Debuff Resistance', 'RechargeTime'),
+                             ('Movement Debuff Resistance', 'RunningSpeed')):
+            if attrib in modifier.attribs:
+                effects.append({'category': 'Debuff', 'effectType': name, 'target': 'foe',
+                                'value': value, 'duration': modifier.duration})
+        overrides[key] = {
+            **overrides.get(key, {}),
+            'effects': effects,
+            'mechanics': f"Reduces the target's resistance to slows and recharge debuffs "
+                         f"by {abs(value):g}% for {modifier.duration:g} seconds.",
+        }
     return overrides
 
 
