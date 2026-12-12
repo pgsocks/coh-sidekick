@@ -1089,6 +1089,13 @@ def thunderspy_proc_overrides():
             'boostsAllowed': powers[power_name.casefold()].boosts_allowed,
             'mechanics': description,
         }
+    sandman = powers['boosts.crafted_call_of_the_sandman_f.crafted_call_of_the_sandman_f']
+    heal, = resolve_proc_payload(sandman, {})
+    overrides['Chance for Heal Self'] = {
+        **overrides.get('Chance for Heal Self', {}),
+        'effects': [heal],
+        'mechanics': f"Heals the caster for {heal['value']:g}% of base health outside PvP maps.",
+    }
     return overrides
 
 
