@@ -1004,6 +1004,19 @@ EVENT_NAME_PARSE6: dict[int, str] = {
     31: "MissionObjectClick",
 }
 
+# PowerEvent from Thunderspy's Common/entity/attribmod.h. Most of its IDs
+# share the i24 layout. Teleported was inserted between Moved and Defiant.
+EVENT_NAME_THUNDERSPY = dict(enumerate((
+    "Activate", "ActivateAttackClick", "Attacked", "AttackedNoException", "Helped",
+    "Hit", "Miss", "EndActivate", "AttackedByOther", "AttackedByOtherClick",
+    "HelpedByOther", "HitByOther", "HitByFriend", "HitByFoe", "MissByOther",
+    "MissByFriend", "MissByFoe", "Damaged", "Healed", "Stunned", "Immobilized",
+    "Held", "Sleep", "Terrorized", "Confused", "Untouchable", "Intangible",
+    "OnlyAffectsSelf", "AnyStatus", "Knocked", "Defeated", "MissionObjectClick",
+    "Moved", "Teleported", "Defiant",
+)))
+
+
 # AttribModParam Knock vec_start/vec_end reference points. Derived by pairing
 # every live Knock params record against the CoD2 oracle (2026-07-20, 165
 # paired templates): each observed index voted unanimously for one kKnock_*

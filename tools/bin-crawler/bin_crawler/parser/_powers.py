@@ -33,7 +33,7 @@ from ._gate_default import evaluate as gate_evaluate
 from ._requires import entity_scope
 from ._enums import (
     BOOST_TYPE, BOOST_TYPE_REBIRTH, ATTRIB_NAME,
-    EVENT_NAME, EVENT_NAME_PARSE6, resolve_attrib,
+    EVENT_NAME, EVENT_NAME_PARSE6, EVENT_NAME_THUNDERSPY, resolve_attrib,
     resolve_attrib_rebirth, select_event_table, event_id_from_name,
     ATTRIB_MOD_TYPE, ATTRIB_MOD_ASPECT, ATTRIB_MOD_APPLICATION,
     ATTRIB_MOD_TARGET, ATTRIB_MOD_STACK, ATTRIB_MOD_CASTER_STACK,
@@ -865,8 +865,7 @@ def _read_event_records(r: BinReader, *, event_names: dict[int, str] = EVENT_NAM
     the numbering is per-fork: Homecoming renumbers this enum on patch — which
     is why `recalibrate_event_names` exists — so resolving a fork that never
     had HC's numbering through `EVENT_NAME` names the neighbouring event.
-    Thunderspy passes `EVENT_NAME_PARSE6`, the numbering it shares with the
-    rest of the Parse6 lineage (WRAP-3 derives it there). The id is the datum;
+    Thunderspy passes its own PowerEvent table. The id is the datum;
     an id absent from the chosen table stays `Event_<n>`.
 
     `seconds_as_int` reads the post-event window as a u4 rather than an f4, the
@@ -2701,7 +2700,7 @@ def _read_thunderspy_template_tail(
         Suppress         struct_array   (12-byte records, HC's shape, with the
                                          Parse6 lineage's integer seconds; both
                                          arrays' ids resolve through
-                                         EVENT_NAME_PARSE6, which is also this
+                                         EVENT_NAME_THUNDERSPY, this
                                          fork's numbering — see WRAP-3 there)
         BoostModAllowed  u4
         Flags            u4
@@ -2738,7 +2737,7 @@ def _read_thunderspy_template_tail(
                   _offset=start, _length=end - start)
     try:
         cancel_event_ids = r.read_u4_array()
-        suppress_events = _read_event_records(r, event_names=EVENT_NAME_PARSE6,
+        suppress_events = _read_event_records(r, event_names=EVENT_NAME_THUNDERSPY,
                                               seconds_as_int=True)
         boost_mod_allowed_id = r.read_u4()
         flags_raw = r.read_u4()
@@ -2757,7 +2756,7 @@ def _read_thunderspy_template_tail(
         _undecoded_thunderspy_tails += 1
         return None
     return {
-        'cancel_events': [EVENT_NAME_PARSE6.get(v, f"Event_{v}")
+        'cancel_events': [EVENT_NAME_THUNDERSPY.get(v, f"Event_{v}")
                           for v in cancel_event_ids],
         'suppress_events': suppress_events,
         'boost_mod_allowed_id': boost_mod_allowed_id,
