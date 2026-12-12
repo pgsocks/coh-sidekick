@@ -2031,6 +2031,12 @@ def _apply_thunderspy_overrides(out_sets: dict[str, dict], hc_sets: dict[str, di
     Thunderspy (Sudden Acceleration, Synapse's Shock, Power Transfer, Hypersonic)
     plus 13 other HC-only sets are absent automatically — they aren't in tspy's
     boostsets.bin."""
+    # The game enforces uniqueness through a boost's slot requirements.
+    # Keep those results even for sets whose curated pieces supply the aspects.
+    unique_by_set = {
+        set_id: {p['num']: p['unique'] for p in entry['pieces']}
+        for set_id, entry in out_sets.items()
+    }
     shared_overridden = 0
     for set_id in list(out_sets.keys()):
         # Thunderspy reworked the Fear pieces. Their boost templates provide
@@ -2061,6 +2067,7 @@ def _apply_thunderspy_overrides(out_sets: dict[str, dict], hc_sets: dict[str, di
             hand = hc_sets.get(set_id)
             if hand and set_id in by_id:
                 out_sets[set_id] = dict(hand)
+                out_sets[set_id]['pieces'] = [dict(piece) for piece in hand['pieces']]
                 # The tspy record states no conversion groups, so it carries no
                 # rarity of its own; stamp the tier the set actually belongs to.
                 out_sets[set_id]['rarity'] = 'ECUniversalDamage'
@@ -2079,6 +2086,11 @@ def _apply_thunderspy_overrides(out_sets: dict[str, dict], hc_sets: dict[str, di
                 set_id, record, ctx['power_index'], out_sets.get(set_id, {}),
             )
             rebuilt.append(set_id)
+
+    for set_id, flags in unique_by_set.items():
+        for piece in out_sets[set_id]['pieces']:
+            if piece['num'] in flags:
+                piece['unique'] = flags[piece['num']]
 
     return {'shared_overridden': shared_overridden, 'wholeset': wholeset,
             'rebuilt_tspy_only': rebuilt}
