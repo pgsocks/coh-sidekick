@@ -1216,6 +1216,8 @@ def _read_params_payload(kind: str, r: BinReader, *,
             "height": r.read_f4(),
             "height_mag": r.read_f4(),
         }
+    elif kind == "ScaleCharacter":
+        out = {"body_parts": checked_u4_array(), "priority": r.read_s4()}
     elif kind == "ScriptNotify":
         out = {
             "channel": string_or_none(),
@@ -1258,7 +1260,9 @@ def _read_params_union(r: BinReader, *,
     ptype = r.read_u4()
     if ptype == 0:
         return (None, True) if r.remaining() == 0 else rewind()
-    kind = _PARAMS_TYPE_NAMES.get(ptype)
+    # Common/entity/attribmod.h: Thunderspy assigns union tag 12 to body
+    # scaling. Homecoming uses the same tag for ScriptNotify.
+    kind = "ScaleCharacter" if thunderspy and ptype == 12 else _PARAMS_TYPE_NAMES.get(ptype)
     if kind is None or r.remaining() < 4:
         return rewind()
     payload_length = r.read_u4()
