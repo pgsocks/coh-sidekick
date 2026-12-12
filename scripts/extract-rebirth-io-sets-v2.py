@@ -2033,6 +2033,10 @@ def _apply_thunderspy_overrides(out_sets: dict[str, dict], hc_sets: dict[str, di
     boostsets.bin."""
     shared_overridden = 0
     for set_id in list(out_sets.keys()):
+        # Thunderspy reworked the Fear pieces. Their boost templates provide
+        # the aspects and scales that belong to this fork.
+        if out_sets[set_id]['type'] == 'Fear':
+            continue
         hc_entry = hc_sets.get(set_id)
         if hc_entry:
             _reuse_hand_entry(out_sets, set_id, hc_entry)
