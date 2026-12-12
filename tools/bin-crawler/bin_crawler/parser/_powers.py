@@ -39,7 +39,7 @@ from ._enums import (
     ATTRIB_MOD_TARGET, ATTRIB_MOD_STACK, ATTRIB_MOD_CASTER_STACK,
     KNOCK_VEC_POSITION, NOTIFY_EVENT,
     SPECIAL_ATTRIB_MIN_REBIRTH,
-    special_attrib_table, select_special_attrib_base, thunderspy_attrib_table,
+    thunderspy_special_attrib_table, select_special_attrib_base, thunderspy_attrib_table,
 )
 
 
@@ -2608,7 +2608,7 @@ def _tspy_hybrid_aspect_class(attrib: str, *, melee: bool = False) -> str | None
 # BAND NEIGHBOUR, which is a real attrib that real powers carry, so the result
 # looks plausible. That is DATA-GAP TSPY-6 and TSPY-7 both.
 _TSPY_BAND_BASE = 464
-_TSPY_SPECIAL_BY_RAW: dict[int, str] = special_attrib_table(_TSPY_BAND_BASE)
+_TSPY_SPECIAL_BY_RAW: dict[int, str] = thunderspy_special_attrib_table(_TSPY_BAND_BASE)
 _TSPY_ATTRIB_NAME: dict[int, str] = thunderspy_attrib_table(_TSPY_BAND_BASE)
 
 # Raw attrib values seen in Thunderspy index arrays during the current parse —
@@ -2625,7 +2625,7 @@ def _set_tspy_band_base(base: int) -> None:
     """
     global _TSPY_BAND_BASE, _TSPY_SPECIAL_BY_RAW, _TSPY_ATTRIB_NAME
     _TSPY_BAND_BASE = base
-    _TSPY_SPECIAL_BY_RAW = special_attrib_table(base)
+    _TSPY_SPECIAL_BY_RAW = thunderspy_special_attrib_table(base)
     _TSPY_ATTRIB_NAME = thunderspy_attrib_table(base)
 
 

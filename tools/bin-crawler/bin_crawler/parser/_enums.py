@@ -585,6 +585,21 @@ def special_attrib_table(base: int) -> dict[int, str]:
     return {base + k: name for k, name in enumerate(SPECIAL_ATTRIB_BAND)}
 
 
+# CoX develop, Common/entity/character_attribs.h, ESpecialAttrib. Parse7
+# moved PowerRedirect out of the contiguous range on Thunderspy. Rebirth
+# still uses the i24 numbering above.
+_TSPY_SPECIAL_BAND = SPECIAL_ATTRIB_BAND[:36] + (
+    "Magic_Carpet", "Token_Add", "Token_Set", "Token_Clear", "Lua_Exec",
+    "Force_Move", "Parkour_Run", "Cancel_Mods", "Execute_Power", "Scale_Character",
+)
+
+
+def thunderspy_special_attrib_table(base: int) -> dict[int, str]:
+    table = {base + k: name for k, name in enumerate(_TSPY_SPECIAL_BAND)}
+    table[base + 1000] = "Power_Redirect"
+    return table
+
+
 # The two struct generations seen in the wild. A 116-attrib struct puts the band
 # at 464, a 117-attrib one at 468.
 SPECIAL_ATTRIB_BASE_CANDIDATES: tuple[int, ...] = (464, 468)
@@ -653,17 +668,16 @@ def select_special_attrib_base(raw_counts: dict[int, int],
             "SPECIAL_ATTRIB_BASE_CANDIDATES rather than editing the band."
         )
 
-    named = sum(n for v, n in unaligned.items()
-                if base <= v < base + len(SPECIAL_ATTRIB_BAND))
+    special = thunderspy_special_attrib_table(base)
+    named = sum(n for v, n in unaligned.items() if v in special)
     if named / total < min_coverage:
-        outside = sorted(((n, v) for v, n in unaligned.items()
-                          if not (base <= v < base + len(SPECIAL_ATTRIB_BAND))),
+        outside = sorted(((n, v) for v, n in unaligned.items() if v not in special),
                          reverse=True)[:6]
         raise ValueError(
             f"special-attrib base {base} names only {named / total:.1%} of this "
             f"build's byte-granular attrib uses. Most-used raws outside the "
             f"band: {[v for _, v in outside]}. The band itself may have grown — "
-            "extend SPECIAL_ATTRIB_BAND rather than moving the base."
+            "extend the Thunderspy special-attrib table rather than moving the base."
         )
     return base
 
