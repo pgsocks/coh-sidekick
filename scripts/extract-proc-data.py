@@ -1096,6 +1096,14 @@ def thunderspy_proc_overrides():
         'effects': [heal],
         'mechanics': f"Heals the caster for {heal['value']:g}% of base health outside PvP maps.",
     }
+    disorient = powers['boosts.crafted_energy_manipulator_c.crafted_energy_manipulator_c']
+    stun, = resolve_proc_payload(disorient, {})
+    overrides['Energy Manipulator: Chance for Disorient'] = {
+        **overrides.get('Energy Manipulator: Chance for Disorient', {}),
+        'effects': [stun],
+        'mechanics': f"Stuns eligible enemy critters at magnitude {stun['value']:g} "
+                     f"for {stun['duration']:g} seconds.",
+    }
     return overrides
 
 
