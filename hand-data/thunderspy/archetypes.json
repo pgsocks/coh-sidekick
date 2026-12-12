@@ -467,7 +467,7 @@
       "description": "Kheldian shapeshifter with access to multiple forms. Can transform between human, nova (ranged), and dwarf (melee/tank) forms.",
       "inherent": {
         "name": "Cosmic Balance",
-        "description": "Peacebringers bring balance to their team. Damage increases per nearby Tanker/Mastermind/Corruptor/Defender. Damage Resistance increases per nearby Scrapper/Sentinel/Brute/Stalker/Blaster. Control protection per nearby Controller/Dominator. Slow resistance per nearby Kheldian/Arachnos teammate."
+        "description": "Peacebringers bring balance to their team. Damage increases per nearby Tanker/Mastermind/Corruptor/Defender. Damage Resistance increases per nearby Scrapper/Brute/Stalker/Blaster. Control protection per nearby Controller/Dominator. Slow resistance per nearby Kheldian/Arachnos teammate."
       },
       "stats": {
         "baseEndurance": 100,
@@ -683,7 +683,7 @@
       "description": "Kheldian shapeshifter that feeds on defeated enemies. Can summon pets from fallen foes and transform between forms.",
       "inherent": {
         "name": "Dark Sustenance",
-        "description": "Warshades draw on the power of their teammates. Damage Resistance increases per nearby Tanker/Mastermind/Corruptor/Defender. Damage increases per nearby Scrapper/Sentinel/Stalker/Brute/Blaster. Control protection per nearby Controller/Dominator. Slow resistance per nearby Kheldian/Arachnos teammate.",
+        "description": "Warshades draw on the power of their teammates. Damage Resistance increases per nearby Tanker/Mastermind/Corruptor/Defender. Damage increases per nearby Scrapper/Stalker/Brute/Blaster. Control protection per nearby Controller/Dominator. Slow resistance per nearby Kheldian/Arachnos teammate.",
         "icon": "inherent_peacebringer_interspaciallink.png"
       },
       "stats": {
