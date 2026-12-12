@@ -4064,7 +4064,7 @@ const CONTROL_TYPES = {
 
 // Special/meta attributes we generally skip (not create_entity - we handle that separately)
 const SPECIAL_ATTRIBS = new Set([
-  'null', 'grant_power', 'grant_boosted_power',
+  'null', 'nullbool', 'grant_power', 'grant_boosted_power',
   'execute_power', 'revoke_power', 'cancel_effects', 'set_mode',
   'set_costume', 'add_token', 'designer_status', 'debt_protection',
   'silent_kill', 'global_chance_mod', 'recharge_power', 'jump pack',

@@ -736,6 +736,7 @@ _ATTRIB_NAME_THUNDERSPY_BASE: dict[int, str] = {
        if i < _TSPY_ATTRIB_SHIFT_FROM and not 12 <= i <= 16},
     12: "Unique1_Dmg", 13: "Unique2_Dmg", 14: "Unique3_Dmg",
     **{i - 1: n for i, n in ATTRIB_NAME.items() if i > _TSPY_ATTRIB_SHIFT_FROM},
+    80: "NullBool",  # fNullBool is a timed marker on pet training powers.
     88: "Haste",  # kHaste is the fTimeToActivate strength axis on Thunderspy.
     115: "FallingImpactSpeed",
 }

@@ -41,6 +41,7 @@ class ThunderspyEffectTests(unittest.TestCase):
             self.assertEqual(special[base + 44], "Execute_Power")
             self.assertEqual(special[base + 45], "Scale_Character")
             ordinary = thunderspy_attrib_table(base)
+            self.assertEqual(ordinary[80], "NullBool")
             self.assertEqual(ordinary[88], "Haste")
             self.assertEqual([ordinary[i] for i in (12, 13, 14)],
                              ["Unique1_Dmg", "Unique2_Dmg", "Unique3_Dmg"])
