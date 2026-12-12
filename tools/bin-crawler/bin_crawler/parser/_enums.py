@@ -730,7 +730,11 @@ _TSPY_ATTRIB_SHIFT_FROM = 89
 _TSPY_BAND_INDEX_BASE = 116
 
 _ATTRIB_NAME_THUNDERSPY_BASE: dict[int, str] = {
-    **{i: n for i, n in ATTRIB_NAME.items() if i < _TSPY_ATTRIB_SHIFT_FROM},
+    # Thunderspy's attrib_names.bin has fifteen damage types. The three
+    # Unique types follow Electrical directly. Sonic and Quantum are HC-only.
+    **{i: n for i, n in ATTRIB_NAME.items()
+       if i < _TSPY_ATTRIB_SHIFT_FROM and not 12 <= i <= 16},
+    12: "Unique1_Dmg", 13: "Unique2_Dmg", 14: "Unique3_Dmg",
     **{i - 1: n for i, n in ATTRIB_NAME.items() if i > _TSPY_ATTRIB_SHIFT_FROM},
 }
 
