@@ -421,7 +421,7 @@
       "description": "Pet commander with support abilities for minions",
       "inherent": {
         "name": "Supremacy",
-        "description": "Henchmen within 60ft gain +25% Damage and +10% ToHit. Bodyguard Mode (Defensive/Follow) splits damage: 66% to you, 33% to pets."
+        "description": "Henchmen within 60 feet gain 5% to-hit. In Bodyguard mode, each eligible henchman takes one share of incoming damage and the Mastermind takes two."
       },
       "stats": {
         "baseEndurance": 100,
