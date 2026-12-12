@@ -625,7 +625,7 @@
       "description": "Extremely tough with highest HP and strong defensive powers",
       "inherent": {
         "name": "Gauntlet",
-        "description": "PunchVoke: ST attacks taunt target + 4 nearby, AoE taunts all. +50% AoE radius/range, +50% cone arc. PBAoE hits bonus targets at 33% damage."
+        "description": "Tanker attacks taunt enemies. Gauntlet also increases resistance to all eight damage types as health falls, granting 11% resistance at half health."
       },
       "stats": {
         "baseEndurance": 100,
