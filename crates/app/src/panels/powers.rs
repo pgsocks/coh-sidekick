@@ -842,7 +842,10 @@ pub fn SlotTooltipHost(database: Db) -> Element {
                 .map(|proc| {
                     let rate = match (proc.proc_type, proc.ppm) {
                         (coh_data::ProcType::Proc, Some(ppm)) => format!("{ppm} PPM"),
-                        (coh_data::ProcType::Proc, None) => String::new(),
+                        (coh_data::ProcType::Proc, None) => proc
+                            .fixed_chance
+                            .map(|chance| format!("{:.0}% per eligible roll", chance * 100.0))
+                            .unwrap_or_default(),
                         (coh_data::ProcType::Global | coh_data::ProcType::Proc120s, _) => {
                             "Always on".to_string()
                         }

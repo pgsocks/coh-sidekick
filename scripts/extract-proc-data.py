@@ -1067,6 +1067,28 @@ def thunderspy_proc_overrides():
         rate = rates.get(set_id)
         if proc_counts[set_id] == 1 and rate and entry['ppm'] is not None:
             overrides[entry['key']] = {'ppm': rate}
+    # Lockdown, Overwhelming Force, and Assassin's Mark roll direct
+    # probabilities on this fork. Assassin's Mark rolls in a granted power.
+    fixed_procs = (
+        ('Lockdown: Chance for Hold Mag 2', 'Boosts.Crafted_Lockdown_F.Crafted_Lockdown_F',
+         'Hold eligible enemy critters for 8 seconds at magnitude 2.'),
+        ('Overwhelming Force: Damage/Chance for Knockdown/Knockback to Knockdown',
+         'Boosts.Attuned_Overwhelming_Force_F.Attuned_Overwhelming_Force_F',
+         'Knock down eligible enemy critters. Converts knockback to knockdown.'),
+        ('Chance to Recharge Build Up', 'Set_Bonus.Set_Bonus.Assassins_Mark',
+         'Recharge Build Up with most damaging attacks outside PvP maps.'),
+        ("Superior Assassin's Mark: Recharge/Chance for Recharge Power",
+         'Set_Bonus.Set_Bonus.Superior_Assassins_Mark',
+         'Recharge Build Up with most damaging attacks outside PvP maps.'),
+    )
+    for key, power_name, description in fixed_procs:
+        group, = (g for g in powers[power_name.casefold()].effects if 0 < g.chance < 1)
+        overrides[key] = {
+            'ppm': None,
+            'fixedChance': round(group.chance, 6),
+            'boostsAllowed': powers[power_name.casefold()].boosts_allowed,
+            'mechanics': description,
+        }
     return overrides
 
 
