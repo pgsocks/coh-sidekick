@@ -736,6 +736,7 @@ _ATTRIB_NAME_THUNDERSPY_BASE: dict[int, str] = {
        if i < _TSPY_ATTRIB_SHIFT_FROM and not 12 <= i <= 16},
     12: "Unique1_Dmg", 13: "Unique2_Dmg", 14: "Unique3_Dmg",
     **{i - 1: n for i, n in ATTRIB_NAME.items() if i > _TSPY_ATTRIB_SHIFT_FROM},
+    115: "FallingImpactSpeed",
 }
 
 
@@ -749,8 +750,12 @@ def thunderspy_attrib_table(special_base: int) -> dict[int, str]:
     shift = special_base // 4 - _TSPY_BAND_INDEX_BASE
     if not shift:
         return dict(_ATTRIB_NAME_THUNDERSPY_BASE)
-    return {(i + shift if i >= _TSPY_BAND_INDEX_BASE else i): n
-            for i, n in _ATTRIB_NAME_THUNDERSPY_BASE.items()}
+    table = {(i + shift if i >= _TSPY_BAND_INDEX_BASE else i): n
+             for i, n in _ATTRIB_NAME_THUNDERSPY_BASE.items()}
+    # fReflectDamage was appended after fFallingImpactSpeed in the 468-byte
+    # CharacterAttributes. At base 464 this offset starts the special band.
+    table[116] = "ReflectDamage"
+    return table
 
 
 ATTRIB_NAME_THUNDERSPY: dict[int, str] = thunderspy_attrib_table(464)
