@@ -151,7 +151,7 @@ export type EffectType =
   | 'Endurance' | 'EnduranceDiscount' | 'Recovery' | 'Regeneration'
   | 'MaxHP' | 'MaxEndurance'
   // utility stats
-  | 'RechargeTime' | 'InterruptTime' | 'Range' | 'ThreatLevel' | 'Perception' | 'Stealth'
+  | 'RechargeTime' | 'InterruptTime' | 'Haste' | 'Range' | 'ThreatLevel' | 'Perception' | 'Stealth'
   // movement (subType: Run|Fly|FlyMode|Jump|JumpHeight|Control|Friction).
   // `Fly` is the FlyingSpeed buff; `FlyMode` is the kFly flight-mode grant
   // (magnitude = "can fly"), a different attrib entirely — see MOVEMENT_AXIS.
@@ -955,7 +955,7 @@ const SCALAR_EFFECT: Record<string, EffectType> = {
   // InterruptTime surfaced 2026-07-20 when ATTRIB_NAME id 91 stopped
   // misdecoding (incarnate alpha_silent interrupt boosts are its only HC
   // carriers) — scalar activation-interrupt window, RechargeTime's sibling.
-  rechargetime: 'RechargeTime', interrupttime: 'InterruptTime', endurance: 'Endurance',
+  haste: 'Haste', rechargetime: 'RechargeTime', interrupttime: 'InterruptTime', endurance: 'Endurance',
   endurancediscount: 'EnduranceDiscount', recovery: 'Recovery',
   regeneration: 'Regeneration', hitpoints: 'MaxHP', accuracy: 'Accuracy',
   tohit: 'ToHit', range: 'Range', threatlevel: 'ThreatLevel',

@@ -54,6 +54,7 @@ wire_enum!(
         ExecutePower => "ExecutePower",
         GlobalChanceMod => "GlobalChanceMod",
         GrantPower => "GrantPower",
+        Haste => "Haste",
         Heal => "Heal",
         HealResistance => "HealResistance",
         MaxEndurance => "MaxEndurance",

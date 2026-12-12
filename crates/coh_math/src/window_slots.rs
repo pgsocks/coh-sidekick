@@ -2621,6 +2621,17 @@ fn route(
                 s.slot("accuracyBuff", dur, row.effect());
             }
         }
+        EffectType::Haste => {
+            if asp == Some(Aspect::Res) {
+                s.slot_sub(ddr_key, "haste", dur, row.effect());
+            } else if asp == Some(Aspect::Str) {
+                if is_debuff {
+                    s.penalty_slot("hasteDebuff", is_self, dur, row.self_marked(row.effect()));
+                } else {
+                    s.slot("hasteBuff", dur, row.effect());
+                }
+            }
+        }
         EffectType::RechargeTime => {
             if asp == Some(Aspect::Res) {
                 s.slot_sub(ddr_key, "recharge", dur, row.effect());
