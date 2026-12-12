@@ -523,6 +523,30 @@ impl PowerDatabase {
             .find(|power| power.name == inherent_name)
     }
 
+    /// Resolve a declared inherent for one archetype. The two Arachnos classes both declare
+    /// Conditioning. Thunderspy's Defender has a second Vigilance under a different internal id.
+    pub fn archetype_inherent_for(&self, archetype: &crate::Archetype) -> Option<&Power> {
+        let name = &archetype.inherent.name;
+        let members = &self.find_powerset(crate::INHERENT_SET)?.powers;
+        let mut named = members.iter().filter(|power| &power.name == name);
+        let first = named.next()?;
+        if named.next().is_none() {
+            return Some(first);
+        }
+        let class = self.class_name_of(&archetype.id)?;
+        let mut eligible = members.iter().filter(|power| {
+            &power.name == name
+                && crate::granted_powers::requires(power).is_some_and(|gate| {
+                    gate.iter()
+                        .any(|token| token.strip_prefix('@') == Some(class))
+                })
+        });
+        eligible
+            .clone()
+            .find(|power| power.ident() == name.as_str())
+            .or_else(|| eligible.next())
+    }
+
     /// Every power reachable from this dataset, one shape, any origin.
     pub fn all_powers(&self) -> impl Iterator<Item = &Power> {
         self.powersets

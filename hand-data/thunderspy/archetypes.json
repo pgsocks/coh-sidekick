@@ -308,7 +308,7 @@
       "description": "Support specialist with powerful buffs, debuffs, and healing",
       "inherent": {
         "name": "Vigilance",
-        "description": "Solo/small teams: +6-30% damage (scales with level). Endurance discount when teammates are injured. 3+ teammates = no damage bonus."
+        "description": "Vigilance grants a level-scaled damage bonus on teams of up to three, largest when solo. Activate Vigilance to restore endurance and strengthen secondary effects, including heals and controls, for 10 seconds. It recharges in 30 seconds."
       },
       "stats": {
         "baseEndurance": 100,
