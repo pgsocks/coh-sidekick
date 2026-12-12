@@ -507,6 +507,20 @@ impl PowerDatabase {
         crate::InherentGrants::from_section(self.sections.get("levels"))
     }
 
+    /// A fork can restrict which character levels may slot an origin tier.
+    pub fn origin_slot_levels(&self, tier: &str) -> Option<std::ops::RangeInclusive<u64>> {
+        let entry = self
+            .sections
+            .get("levels")?
+            .get("ENHANCEMENT_AVAILABILITY")?
+            .get(tier)?;
+        if entry.get("limitsSlotting")?.as_bool()? {
+            Some(entry.get("minLevel")?.as_u64()?..=entry.get("maxLevel")?.as_u64()?)
+        } else {
+            None
+        }
+    }
+
     /// The power that carries an archetype's own inherent, matched by the display NAME the
     /// archetype declares for it (`Archetype::inherent.name`) against the `Inherent`
     /// powerset the converter builds.
